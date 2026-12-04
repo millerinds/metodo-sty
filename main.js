@@ -46,6 +46,9 @@
       var v = campo.value.replace(/\s+/g, " ").trim();
       alvo.textContent = v || exemplo;
       alvo.classList.toggle("vazio", !v);
+      // Nome longo diminui para caber na linha da arte.
+      alvo.style.fontSize = "";
+      if (alvo.scrollWidth > alvo.clientWidth) alvo.style.fontSize = (3.2 * alvo.clientWidth / alvo.scrollWidth * 0.98).toFixed(2) + "cqw";
     };
     campo.addEventListener("input", poe);
     poe();
